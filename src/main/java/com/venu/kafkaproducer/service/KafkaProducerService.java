@@ -25,4 +25,12 @@ public class KafkaProducerService {
 
         return kafkaTemplate.send(topicName, message);
     }
+
+    public CompletableFuture<SendResult<String, String>> publish(
+            String eventId,
+            String payload) {
+
+        return kafkaTemplate.send(topicName, eventId, payload);
+    }
+
 }
